@@ -6,9 +6,38 @@
 
 <a href="https://www.buymeacoffee.com/H96WwChMy" target="_blank"><img src="https://www.buymeacoffee.com/assets/img/custom_images/yellow_img.png" alt="Buy Me A Coffee"></a>
 
-> A small JavaScript library that provides a text to speech conversion using tts-api.com service.
+> A small JavaScript library that provides text to speech conversion in the browser, using the Web Speech API.
 
 ## How to use
+
+
+This library uses the [Web Speech API](https://developer.mozilla.org/en-US/docs/Web/API/SpeechSynthesis) (`speechSynthesis`) of the browser, so no external service is needed. It works in browsers only (in Node.js, `TextToSpeech.isSupported()` returns `false` and `talk` throws an error).
+
+
+Load it with a script tag (it creates a global `TextToSpeech` object):
+
+```html
+<script src="https://cdn.jsdelivr.net/npm/text-to-speech-js/lib/index.js"></script>
+```
+
+
+Or `require`/`import` it when using a bundler:
+
+```js
+const TextToSpeech = require("text-to-speech-js");
+```
+
+
+Browsers may block speech that is not started by the user, so it is a good idea to call `talk` from a click handler:
+
+```html
+<button id="speak">Speak</button>
+<script>
+    document.getElementById("speak").addEventListener("click", function () {
+        TextToSpeech.talk("Hello Beautiful World!");
+    });
+</script>
+```
 
 [![text-to-speech-js](http://i.imgur.com/Q0uMnvD.png)](http://ionicabizau.github.io/text-to-speech-js/)
 
@@ -30,19 +59,30 @@ TextToSpeech.talk("Hello Beautiful World!");
 
 ## :memo: Documentation
 
-### `talk(options, notNow)` <sup><small><kbd>function</kbd></small></sup>
+### `isSupported()` <sup><small><kbd>function</kbd></small></sup>
 
-Convert the provided text into speech.
-
-#### Params
-- **Object** `options`: An object containing:
-
-  - text: a string that must be converted in speech
-  - notNow (default: false): don't play it now
-- **Boolean** `notNow`: Autoplay or not.
+Checks if the current environment supports speech synthesis.
 
 #### Return
-- **Audio** The `Audio` instance.
+- **Boolean** `true` if the Web Speech API is available.
+
+### `talk(options, notNow)` <sup><small><kbd>function</kbd></small></sup>
+
+Convert the provided text into speech, using the Web Speech API (`speechSynthesis`) of the browser.
+
+#### Params
+- **Object|String** `options`: The text to speak or an object containing:
+
+  - `text` (String): a string that must be converted in speech
+  - `lang` (String): the language (e.g. `"en-US"`)
+  - `voiceId` (String|SpeechSynthesisVoice): the voice (or the voice name) to use (alias: `voice`)
+  - `rate` (Number): the speaking rate (default: `1`)
+  - `pitch` (Number): the pitch (default: `1`)
+  - `volume` (Number): the volume, between `0` and `1` (default: `1`)
+- **Boolean** `notNow`: If `true`, the speech will not start automatically. Call the `play()` method of the returned object to start it.
+
+#### Return
+- **SpeechSynthesisUtterance** The `SpeechSynthesisUtterance` instance, extended with a `play()` method.
 
 ## :question: Get Help
 
