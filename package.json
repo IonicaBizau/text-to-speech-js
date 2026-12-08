@@ -1,7 +1,7 @@
 {
   "name": "text-to-speech-js",
   "version": "1.1.12",
-  "description": "A small JavaScript library that provides a text to speech conversion using tts-api.com service.",
+  "description": "A small JavaScript library that provides text to speech conversion in the browser, using the Web Speech API.",
   "main": "lib/index.js",
   "scripts": {
     "test": "echo \"Error: no test specified\" && exit 1"
@@ -12,7 +12,10 @@
   },
   "keywords": [
     "text",
-    "speech"
+    "speech",
+    "tts",
+    "speechSynthesis",
+    "web speech api"
   ],
   "author": "Ionică Bizău <bizauionica@gmail.com> (https://ionicabizau.net)",
   "license": "MIT",
@@ -26,6 +29,36 @@
     "description": [
       {
         "h2": "How to use"
+      },
+      {
+        "p": "This library uses the [Web Speech API](https://developer.mozilla.org/en-US/docs/Web/API/SpeechSynthesis) (`speechSynthesis`) of the browser, so no external service is needed. It works in browsers only (in Node.js, `TextToSpeech.isSupported()` returns `false` and `talk` throws an error)."
+      },
+      {
+        "p": "Load it with a script tag (it creates a global `TextToSpeech` object):"
+      },
+      {
+        "code": {
+          "language": "html",
+          "content": "<script src=\"https://cdn.jsdelivr.net/npm/text-to-speech-js/lib/index.js\"></script>"
+        }
+      },
+      {
+        "p": "Or `require`/`import` it when using a bundler:"
+      },
+      {
+        "code": {
+          "language": "js",
+          "content": "const TextToSpeech = require(\"text-to-speech-js\");"
+        }
+      },
+      {
+        "p": "Browsers may block speech that is not started by the user, so it is a good idea to call `talk` from a click handler:"
+      },
+      {
+        "code": {
+          "language": "html",
+          "content": "<button id=\"speak\">Speak</button>\n<script>\n    document.getElementById(\"speak\").addEventListener(\"click\", function () {\n        TextToSpeech.talk(\"Hello Beautiful World!\");\n    });\n</script>"
+        }
       }
     ]
   },
